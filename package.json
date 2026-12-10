@@ -1,0 +1,22 @@
+{
+  "name": "star-of-bethlehem",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "scan": "bun scripts/scan.ts",
+    "build:catalog": "node scripts/build-catalog.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  }
+}

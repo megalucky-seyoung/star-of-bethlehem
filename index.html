@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>베들레헴의 별 하늘 시뮬레이터</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <aside id="panel">
+      <header>
+        <h1>베들레헴의 별</h1>
+        <p class="sub">기원전 7–1년 예루살렘·베들레헴 하늘</p>
+      </header>
+
+      <section class="box">
+        <label class="row">장소
+          <select id="site"></select>
+        </label>
+        <div class="date-grid">
+          <label>기원전<input id="in-bc" type="number" min="1" max="20" /></label>
+          <label>년</label>
+          <label><input id="in-month" type="number" min="1" max="12" />월</label>
+          <label><input id="in-day" type="number" min="1" max="31" />일</label>
+          <label><input id="in-hour" type="number" min="0" max="23" />시</label>
+          <label><input id="in-min" type="number" min="0" max="59" />분</label>
+        </div>
+        <p class="hint">율리우스력·지방 평균시(예루살렘 UT+2:21)</p>
+        <div class="steps">
+          <button data-step="-30d">−1달</button>
+          <button data-step="-1d">−1일</button>
+          <button data-step="-60m">−1시간</button>
+          <button data-step="-10m">−10분</button>
+          <button data-step="10m">+10분</button>
+          <button data-step="60m">+1시간</button>
+          <button data-step="1d">+1일</button>
+          <button data-step="30d">+1달</button>
+        </div>
+        <div class="row play">
+          <button id="play">▶ 재생</button>
+          <select id="speed">
+            <option value="2m">2분씩</option>
+            <option value="10m">10분씩</option>
+            <option value="1d" selected>하루씩(같은 시각)</option>
+            <option value="5d">5일씩(같은 시각)</option>
+          </select>
+        </div>
+        <div id="status" class="status"></div>
+      </section>
+
+      <section class="box toggles">
+        <label><input type="checkbox" id="t-lines" checked />별자리 선</label>
+        <label><input type="checkbox" id="t-names" checked />별자리 이름</label>
+        <label><input type="checkbox" id="t-starnames" checked />별 이름</label>
+        <label><input type="checkbox" id="t-ecliptic" checked />황도</label>
+        <label><input type="checkbox" id="t-grid" />고도·방위 격자</label>
+        <label><input type="checkbox" id="t-daylight" checked />낮 하늘 밝기</label>
+        <label><input type="checkbox" id="t-trail" checked />행성 궤적</label>
+        <label><input type="checkbox" id="t-ground" checked />지평선 아래 가리기</label>
+      </section>
+
+      <section class="box">
+        <h2>베들레헴의 별 후보</h2>
+        <div id="candidates"></div>
+      </section>
+
+      <section class="box" id="detail" hidden>
+        <h2 id="detail-title"></h2>
+        <p id="detail-text"></p>
+        <p id="detail-ref" class="ref"></p>
+        <p id="detail-measure" class="measure"></p>
+      </section>
+
+      <section class="box">
+        <h2>행성 위치</h2>
+        <table id="bodies"></table>
+        <p class="hint">적경·적위는 그날의 춘분점 기준(세차·장동 반영), 별자리는 IAU 경계.</p>
+      </section>
+
+      <footer class="hint">
+        계산: astronomy-engine(VSOP87, IAU 2006 세차, Espenak–Meeus ΔT) · 별: HYG v4.1(고유운동 반영) · 별자리 선: Stellarium modern
+      </footer>
+    </aside>
+    <main id="sky-wrap">
+      <canvas id="sky"></canvas>
+      <div id="tooltip" hidden></div>
+      <div id="view-info"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
